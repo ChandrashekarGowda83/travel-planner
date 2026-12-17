@@ -1,8 +1,10 @@
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from dotenv import load_dotenv
 import requests
 import os
+import time
 
 load_dotenv()
 
@@ -11,96 +13,130 @@ CORS(app)
 
 API_KEY = os.getenv("OPENROUTER_API_KEY")
 
+API_URL = "https://openrouter.ai/api/v1/chat/completions"
+
 @app.route("/generate-plan", methods=["POST"])
 def generate_plan():
 
-    data = request.get_json()
-
-    destination = data.get("destination")
-    budget = data.get("budget")
-    days = data.get("days")
-
-    prompt = f"""
-Create a detailed, exciting, and realistic {days}-day travel itinerary for {destination}
-within budget ₹{budget}.
-
-The response should include:
-
-1. A short introduction about {destination}
-2. Day-wise itinerary with:
-   - Morning activities
-   - Afternoon activities
-   - Evening activities
-3. Famous tourist attractions
-4. Best local food recommendations
-5. Budget hotels or hostels to stay
-6. Approximate budget breakdown
-7. Local transport suggestions
-8. Shopping places and famous items to buy
-9. Safety and travel tips
-10. Best photo spots and sunset points
-
-Keep the response:
-- visually attractive
-- tourist-friendly
-- detailed but easy to understand
-- practical for real travelers
-
-Use headings and spacing properly.
-"""
+    start_time = time.time()
 
     try:
+        if not API_KEY:
+            return jsonify({
+                "error": "OpenRouter API key is missing."
+            }), 500
+
+        data = request.get_json(silent=True) or {}
+
+        destination = data.get("destination")
+        budget = data.get("budget")
+        days = data.get("days")
+
+        if not destination or not budget or not days:
+            return jsonify({
+                "error": "Destination, budget and days are required."
+            }), 400
+
+        prompt = f"""
+Create a practical {days}-day travel itinerary for {destination},
+India, within a total budget of ₹{budget}.
+
+Include:
+
+1. Short destination introduction.
+2. Day-wise morning, afternoon and evening activities.
+3. Famous tourist attractions.
+4. Local food recommendations.
+5. Budget hotels and hostels.
+6. Approximate budget breakdown.
+7. Local transport options.
+8. Shopping places and famous items.
+9. Safety and travel tips.
+10. Best photography and sunset spots.
+
+Make the itinerary realistic, easy to understand,
+well-organized with headings and bullet points.
+
+Respect the total budget and avoid repeating activities.
+Mention when prices are approximate.
+"""
 
         response = requests.post(
-            "https://openrouter.ai/api/v1/chat/completions",
-
+            API_URL,
             headers={
                 "Authorization": f"Bearer {API_KEY}",
                 "Content-Type": "application/json"
             },
-
             json={
-                "model": "openai/gpt-3.5-turbo",
-
+                "model": "openrouter/free",
                 "messages": [
                     {
                         "role": "user",
                         "content": prompt
                     }
-                ]
-            }
+                ],
+                "max_tokens": 1800,
+                "temperature": 0.7
+            },
+            timeout=(10, 90)
         )
 
-        result = response.json()
+        elapsed = round(time.time() - start_time, 2)
 
-        print(result)
+        print(f"AI API response time: {elapsed} seconds")
 
-        # CHECK ERROR RESPONSE
-
-        if "error" in result:
+        try:
+            result = response.json()
+        except ValueError:
             return jsonify({
-                "error": result["error"]["message"]
-            }), 500
+                "error": "Invalid response received from AI provider."
+            }), 502
 
-        # CHECK CHOICES EXISTS
+        if response.status_code != 200:
+            error_message = result.get("error", {}).get(
+                "message", "AI provider request failed."
+            )
 
-        if "choices" not in result:
             return jsonify({
-                "error": "No AI response received",
-                "details": result
-            }), 500
+                "error": error_message
+            }), 502
 
-        plan = result["choices"][0]["message"]["content"]
+        choices = result.get("choices", [])
+
+        if not choices:
+            return jsonify({
+                "error": "No AI response received."
+            }), 502
+
+        plan = choices[0].get("message", {}).get("content", "")
+
+        if not plan:
+            return jsonify({
+                "error": "AI returned an empty travel plan."
+            }), 502
 
         return jsonify({
-            "plan": plan
+            "plan": plan,
+            "response_time": elapsed
         })
 
+    except requests.exceptions.Timeout:
+        return jsonify({
+            "error": "AI response is taking too long. Please try again."
+        }), 504
+
+    except requests.exceptions.RequestException as e:
+        return jsonify({
+            "error": f"API connection failed: {str(e)}"
+        }), 502
+
     except Exception as e:
+        print("Backend error:", str(e))
 
         return jsonify({
-            "error": str(e)
+            "error": "Something went wrong while generating your plan."
         }), 500
+
 
 if __name__ == "__main__":
     app.run(debug=True)

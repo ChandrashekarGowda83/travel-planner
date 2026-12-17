@@ -1,34 +1,65 @@
+
 async function fetchTravelPlan(destination, budget, days, outputId = "result") {
+
     const output = document.getElementById(outputId);
     if (!output) return;
 
-    output.innerText = "Generating AI Travel Plan... ✈";
+    const cacheKey = `travelPlan_${destination}_${budget}_${days}`;
+
+    // Check previously generated plan
+    const savedPlan = sessionStorage.getItem(cacheKey);
+
+    if (savedPlan) {
+        output.innerText = savedPlan;
+        return;
+    }
+
+    output.innerText = "Generating your travel plan... ✈️";
 
     try {
-        const response = await fetch("http://127.0.0.1:5000/generate-plan", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                destination,
-                budget,
-                days
-            })
-        });
+
+        const response = await fetch(
+            "http://127.0.0.1:5000/generate-plan",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    destination,
+                    budget,
+                    days
+                })
+            }
+        );
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "Backend returned an error");
+            throw new Error(data.error || "Backend error");
         }
 
-        output.innerText = data.plan || "No plan received.";
+        const plan = data.plan || "No plan received.";
+
+        // Save generated plan
+        sessionStorage.setItem(cacheKey, plan);
+
+        output.innerText = plan;
+
+        console.log(
+            "AI response time:",
+            data.response_time,
+            "seconds"
+        );
+
     } catch (error) {
-        console.error("Error generating plan:", error);
-        output.innerText = "Error generating plan: " + error.message;
+
+        console.error("Travel Plan Error:", error);
+
+        output.innerText = "Error: " + error.message;
     }
 }
+
 
 function goToResultPage() {
     const destination = document.getElementById("destination").value.trim();
