@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,87 +73,51 @@
         .theme-btn:hover {
             transform: translateY(-2px);
         }
-        .hero-section{
-            position:relative;
-            width:100%;
-            height:380px;
-            border-radius:28px;
-            overflow:hidden;
-            margin-bottom:30px;
-            box-shadow:0 10px 30px rgba(0,0,0,0.25);
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 430px;
+            overflow: hidden;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
         }
 
-        .hero-image{
-            width:100%;
-            height:100%;
-            object-fit:cover;
-            display:block;
-            filter:brightness(0.75);
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
-        .hero-overlay{
-            position:absolute;
-            top:0;
-            left:0;
-            width:100%;
-            height:100%;
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-            align-items:center;
-            text-align:center;
-            padding:20px;
-            background:linear-gradient(
-                to bottom,
-                rgba(0,0,0,0.15),
-                rgba(0,0,0,0.45)
-            );
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
         }
 
-        .hero-title{
-            color:white;
-            font-size:55px;
-            font-weight:800;
-            margin-bottom:18px;
-            text-shadow:0 4px 10px rgba(0,0,0,0.4);
+        .hero-title {
+            font-size: 64px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 6px 18px rgba(0,0,0,0.5);
         }
 
-        .hero-quote{
-            color:white;
-            font-size:24px;
-            max-width:700px;
-            line-height:1.6;
-            font-weight:500;
-            text-shadow:0 2px 8px rgba(0,0,0,0.5);
+        .hero-quote {
+            font-size: 28px;
+            color: white;
+            font-weight: 500;
+            max-width: 900px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.4);
         }
-
-        /* MOBILE */
-
-        @media(max-width:768px){
-
-            .hero-section{
-                height:260px;
-            }
-
-            .hero-title{
-                font-size:34px;
-            }
-
-            .hero-quote{
-                font-size:18px;
-            }
-        }
-
-        /* DARK MODE */
-
-        .dark-mode .hero-overlay{
-            background:linear-gradient(
-                to bottom,
-                rgba(0,0,0,0.35),
-                rgba(0,0,0,0.65)
-            );
-        }
-
 
         .detail-box {
             background: #f8f9fa;
@@ -450,70 +415,49 @@
         .dark-mode .inline-map-btn {
             background: #2563eb;
         }
-        .hero-section{
-            position:relative;
-            width:100%;
-            height:430px;
-            overflow:hidden;
-            border-radius:30px;
-            margin-bottom:30px;
-            box-shadow:0 10px 40px rgba(0,0,0,0.25);
-        }
-
-        .hero-image{
-            width:100%;
-            height:100%;
-            object-fit:cover;
-            display:block;
-        }
-
-        .hero-overlay{
-            position:absolute;
-            inset:0;
-            background:rgba(0,0,0,0.35);
-
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-            align-items:center;
-
-            text-align:center;
-            padding:20px;
-        }
-
-        .hero-title{
-            font-size:64px;
-            font-weight:900;
-            color:white;
-            margin-bottom:20px;
-            text-shadow:0 6px 18px rgba(0,0,0,0.5);
-        }
-
-        .hero-quote{
-            font-size:28px;
-            color:white;
-            font-weight:500;
-            max-width:900px;
-            text-shadow:0 3px 10px rgba(0,0,0,0.4);
-        }
-
-        @media(max-width:768px){
-
-            .hero-section{
-                height:300px;
-            }
-
-            .hero-title{
-                font-size:38px;
-            }
-
-            .hero-quote{
-                font-size:18px;
-            }
-        }
 
         .dark-mode .final-map-btn {
             background: linear-gradient(90deg, #14532d, #15803d);
+        }
+
+        .loading-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 10px;
+            gap: 12px;
+            font-weight: 700;
+            color: #0d6efd;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(13,110,253,0.18);
+            border-top: 5px solid #0d6efd;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media(max-width:768px) {
+            .hero-section {
+                height: 300px;
+            }
+
+            .hero-title {
+                font-size: 38px;
+            }
+
+            .hero-quote {
+                font-size: 18px;
+            }
         }
 
         @media (max-width: 900px) {
@@ -534,10 +478,6 @@
 
             .inline-map-btn {
                 width: 100%;
-            }
-
-            .hero-image-box img {
-                height: 280px;
             }
         }
 
@@ -572,80 +512,50 @@
                 width: 100%;
                 padding: 16px 18px;
             }
-            .loading-box{
-                display:flex;
-                flex-direction:column;
-                align-items:center;
-                justify-content:center;
-                padding:30px 10px;
-                gap:12px;
-                font-weight:700;
-                color:#0d6efd;
-            }
-
-            .spinner{
-                width:48px;
-                height:48px;
-                border:5px solid rgba(13,110,253,0.18);
-                border-top:5px solid #0d6efd;
-                border-radius:50%;
-                animation:spin 0.9s linear infinite;
-            }
-
-            @keyframes spin{
-                to{
-                    transform:rotate(360deg);
-                }
-            }
         }
     </style>
 </head>
+
 <body>
     <div class="overlay">
         <div class="card-box">
-            <div class="top-bar">
 
+            <div class="top-bar">
                 <h1>🌍 Your Travel Plan</h1>
 
                 <div style="display:flex; gap:12px; flex-wrap:wrap;">
-
-                    <a
-                        href="history.html"
-                        class="theme-btn"
-                        style="text-decoration:none;"
-                    >
+                    <a href="history.html"
+                       class="theme-btn"
+                       style="text-decoration:none;">
                         📚 History
                     </a>
 
-                    <button
-                        class="theme-btn"
-                        id="themeButton"
-                        onclick="toggleTheme()"
-                    >
+                    <button class="theme-btn"
+                            id="themeButton"
+                            onclick="toggleTheme()">
                         🌙
                     </button>
-
                 </div>
-
             </div>
 
-           <div class="hero-section">
-          <img
-            id="destinationImage"
-            src="assets/banner.jpg"
-            class="hero-image"
-            alt="Travel Banner"
-        />
-            <div class="hero-overlay">
-                <h1 class="hero-title" id="dynamicTitle">
-                    🌍 Explore The World
-                </h1>
+            <div class="hero-section">
+                <img
+                    id="destinationImage"
+                    src="assets/banner.jpg"
+                    class="hero-image"
+                    alt="Travel Banner"
+                />
 
-                <p class="hero-quote">
-                    “Travel is the only thing you buy that makes you richer.”
-                </p>
+                <div class="hero-overlay">
+                    <h1 class="hero-title" id="dynamicTitle">
+                        🌍 Explore The World
+                    </h1>
+
+                    <p class="hero-quote">
+                        “Travel is the only thing you buy that makes you richer.”
+                    </p>
+                </div>
             </div>
-        </div>
 
             <div class="detail-box">
                 <h2>Edit Your Details</h2>
@@ -653,31 +563,41 @@
                 <div class="edit-grid">
                     <div class="field">
                         <label for="editDestination">Destination</label>
-                        <input type="text" id="editDestination" class="form-control" placeholder="Enter destination">
+                        <input type="text"
+                               id="editDestination"
+                               class="form-control"
+                               placeholder="Enter destination">
                     </div>
 
                     <div class="field">
                         <label for="editBudget">Budget</label>
-                        <input type="number" id="editBudget" class="form-control" placeholder="Enter budget">
+                        <input type="number"
+                               id="editBudget"
+                               class="form-control"
+                               placeholder="Enter budget">
                     </div>
 
                     <div class="field">
                         <label for="editDays">Days</label>
-                        <input type="number" id="editDays" class="form-control" placeholder="Enter days">
+                        <input type="number"
+                               id="editDays"
+                               class="form-control"
+                               placeholder="Enter days">
                     </div>
                 </div>
 
                 <div class="btn-row">
-                    <button
-                        class="btn-custom"
-                        id="updateBtn"
-                        onclick="updatePlan()"
-                        >Update Plan</button>
-                    <a
-                        href="planner.html"
-                        class="btn-custom"
-                        id="backBtn"
-                        >Back to Planner</a>
+                    <button class="btn-custom"
+                            id="updateBtn"
+                            onclick="updatePlan()">
+                        Update Plan
+                    </button>
+
+                    <a href="planner.html"
+                       class="btn-custom"
+                       id="backBtn">
+                        Back to Planner
+                    </a>
                 </div>
             </div>
 
@@ -702,175 +622,364 @@
                 </div>
             </div>
 
-            <div id="loadingBox" class="loading-box" style="display:none;">
+            <div id="loadingBox"
+                 class="loading-box"
+                 style="display:none;">
                 <div class="spinner"></div>
                 <p>Generating your travel plan...</p>
             </div>
-            
 
             <div class="detail-box">
                 <h2>Generated Plan</h2>
-                <div id="planText" class="plan-content">Generating plan...</div>
+                <div id="planText" class="plan-content">
+                    Generating plan...
+                </div>
             </div>
-            <button class="btn-custom" onclick="copyPlan()">Copy Plan</button>
+
+            <button class="btn-custom" onclick="copyPlan()">
+                Copy Plan
+            </button>
+
         </div>
     </div>
 
     <script>
-    function toggleTheme() {
-        document.body.classList.toggle("dark-mode");
+        // ----------------------------------
+        // DARK MODE
+        // ----------------------------------
 
-        const btn = document.getElementById("themeButton");
-        if (btn) {
-            btn.innerHTML = document.body.classList.contains("dark-mode") ? "☀" : "🌙";
+        function toggleTheme() {
+            document.body.classList.toggle("dark-mode");
+
+            const btn = document.getElementById("themeButton");
+
+            if (btn) {
+                btn.innerHTML =
+                    document.body.classList.contains("dark-mode")
+                    ? "☀"
+                    : "🌙";
+            }
         }
-    }
 
-    function escapeHtml(str) {
-        return String(str)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;");
-    }
 
-    function cleanText(text) {
-        return String(text)
-            .replace(/\*\*/g, "")
-            .replace(/\s+/g, " ")
-            .trim();
-    }
+        // ----------------------------------
+        // HTML SECURITY
+        // ----------------------------------
 
-    function buildMapButton(query) {
-        const safeQuery = encodeURIComponent(query);
-        return `
-            <a class="inline-map-btn"
-               href="https://www.google.com/maps/search/${safeQuery}"
-               target="_blank"
-               rel="noopener noreferrer">
-               📍 Maps
-            </a>
-        `;
-    }
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
 
-    function formatPlan(plan, destination) {
-        const lines = String(plan).replace(/\r\n/g, "\n").split("\n");
+        function cleanText(text) {
+            return String(text)
+                .replace(/\*\*/g, "")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
 
-        let html = "";
-        let inDaySection = false;
 
-        for (const rawLine of lines) {
-            const line = rawLine.trim();
-            if (!line) continue;
+        // ----------------------------------
+        // GOOGLE MAPS BUTTON
+        // ----------------------------------
 
-            // Heading levels from AI markdown
-            if (/^#\s+/.test(line)) {
-                const title = cleanText(line.replace(/^#\s+/, ""));
-                html += `<div class="section-title intro-title">${escapeHtml(title)}</div>\n`;
-                inDaySection = false;
-                continue;
+        function buildMapButton(query) {
+            const safeQuery = encodeURIComponent(query);
+
+            return `
+                <a class="inline-map-btn"
+                   href="https://www.google.com/maps/search/${safeQuery}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                   📍 Maps
+                </a>
+            `;
+        }
+
+
+        // ----------------------------------
+        // FORMAT AI TRAVEL PLAN
+        // ----------------------------------
+
+        function formatPlan(plan, destination) {
+
+            const lines = String(plan || "")
+                .replace(/\r\n/g, "\n")
+                .split("\n");
+
+            let html = "";
+            let inDaySection = false;
+
+            const destinationName =
+                String(destination || "").trim();
+
+
+            // Render each activity with a Maps button.
+            function renderActivity(text) {
+
+                const activity = cleanText(text)
+                    .replace(/^[-•*]\s*/, "")
+                    .replace(/^\d+[.)]\s*/, "");
+
+                if (!activity) return "";
+
+                const mapText = activity
+                    .replace(
+                        /^(morning|afternoon|evening|food|focus|attraction|attractions|transport)\s*:\s*/i,
+                        ""
+                    )
+                    .trim();
+
+                const mapQuery = [
+                    mapText,
+                    destinationName,
+                    "India"
+                ].filter(Boolean).join(", ");
+
+                return `
+                    <div class="activity-row">
+                        <div class="activity-text">
+                            • ${escapeHtml(activity)}
+                        </div>
+
+                        ${buildMapButton(mapQuery)}
+                    </div>
+                `;
             }
 
-            if (/^##\s+/.test(line)) {
-                const title = cleanText(line.replace(/^##\s+/, ""));
-                const lower = title.toLowerCase();
 
-                if (lower.includes("day 1") || lower.includes("day 2") || lower.includes("day 3") || lower.includes("day 4")) {
-                    html += `<div class="section-title day-title">${escapeHtml(title)}</div>\n`;
-                    inDaySection = true;
-                } else if (lower.includes("introduction")) {
-                    html += `<div class="section-title intro-title">${escapeHtml(title)}</div>\n`;
-                    inDaySection = false;
-                } else {
-                    html += `<div class="section-title">${escapeHtml(title)}</div>\n`;
-                    inDaySection = false;
+            for (const rawLine of lines) {
+
+                const line = rawLine.trim();
+
+                if (!line) continue;
+
+
+                // Markdown headings (# to ######)
+                const headingMatch =
+                    line.match(/^(#{1,6})\s+(.+)$/);
+
+                if (headingMatch) {
+
+                    const title = cleanText(headingMatch[2]);
+                    const lower = title.toLowerCase();
+
+                    const isDayHeading =
+                        /^day\s*\d+\b/i.test(title);
+
+
+                    if (isDayHeading) {
+
+                        inDaySection = true;
+
+                        html += `
+                            <div class="section-title day-title">
+                                ${escapeHtml(title)}
+                            </div>
+                        `;
+
+                    } else if (
+                        /day[- ]wise itinerary|itinerary by day/i.test(title)
+                    ) {
+
+                        inDaySection = true;
+
+                        html += `
+                            <div class="section-title day-title">
+                                📅 ${escapeHtml(title)}
+                            </div>
+                        `;
+
+                    } else {
+
+                        const isTimeHeading =
+                            /^(morning|afternoon|evening|food|attractions?)\b/i.test(title);
+
+                        if (!isTimeHeading) {
+                            inDaySection = false;
+                        }
+
+                        if (/morning/i.test(lower)) {
+
+                            html += `
+                                <div class="part-title morning-title">
+                                    🌅 ${escapeHtml(title)}
+                                </div>
+                            `;
+
+                        } else if (/afternoon/i.test(lower)) {
+
+                            html += `
+                                <div class="part-title afternoon-title">
+                                    ☀ ${escapeHtml(title)}
+                                </div>
+                            `;
+
+                        } else if (/evening/i.test(lower)) {
+
+                            html += `
+                                <div class="part-title evening-title">
+                                    🌙 ${escapeHtml(title)}
+                                </div>
+                            `;
+
+                        } else {
+
+                            const introClass =
+                                /introduction|overview/i.test(lower)
+                                ? " intro-title"
+                                : "";
+
+                            html += `
+                                <div class="section-title${introClass}">
+                                    ${escapeHtml(title)}
+                                </div>
+                            `;
+                        }
+                    }
+
+                    continue;
                 }
-                continue;
-            }
 
-            if (/^###\s+/.test(line)) {
-                const title = cleanText(line.replace(/^###\s+/, ""));
-                const lower = title.toLowerCase();
 
-                if (lower.includes("morning")) {
-                    html += `<div class="part-title morning-title">🌅 Morning Activities</div>\n`;
-                } else if (lower.includes("afternoon")) {
-                    html += `<div class="part-title afternoon-title">☀ Afternoon Activities</div>\n`;
-                } else if (lower.includes("evening")) {
-                    html += `<div class="part-title evening-title">🌙 Evening Activities</div>\n`;
-                } else {
-                    html += `<div class="part-title morning-title">${escapeHtml(title)}</div>\n`;
+                // Bold-only headings
+                if (/^\*\*.+\*\*$/.test(line)) {
+
+                    const title = cleanText(
+                        line.replace(/^\*\*|\*\*$/g, "")
+                    );
+
+                    const lower = title.toLowerCase();
+
+                    if (/^day\s*\d+\b/i.test(title)) {
+
+                        inDaySection = true;
+
+                        html += `
+                            <div class="section-title day-title">
+                                ${escapeHtml(title)}
+                            </div>
+                        `;
+
+                    } else if (
+                        /morning|afternoon|evening/i.test(lower)
+                    ) {
+
+                        const cls =
+                            /morning/i.test(lower)
+                            ? "morning-title"
+                            : (
+                                /afternoon/i.test(lower)
+                                ? "afternoon-title"
+                                : "evening-title"
+                            );
+
+                        const emoji =
+                            /morning/i.test(lower)
+                            ? "🌅"
+                            : (
+                                /afternoon/i.test(lower)
+                                ? "☀"
+                                : "🌙"
+                            );
+
+                        html += `
+                            <div class="part-title ${cls}">
+                                ${emoji} ${escapeHtml(title)}
+                            </div>
+                        `;
+
+                    } else {
+
+                        if (
+                            /introduction|overview|budget|hotel|safety|travel tips/i.test(lower)
+                        ) {
+                            inDaySection = false;
+                        }
+
+                        html += `
+                            <div class="section-title">
+                                ${escapeHtml(title)}
+                            </div>
+                        `;
+                    }
+
+                    continue;
                 }
-                continue;
-            }
 
-            // Bold headings if the AI uses **text**
-            if (/^\*\*.*\*\*$/.test(line)) {
-                const title = cleanText(line.replace(/^\*\*|\*\*$/g, ""));
-                const lower = title.toLowerCase();
 
-                if (lower.includes("introduction")) {
-                    html += `<div class="section-title intro-title">${escapeHtml(title)}</div>\n`;
-                    inDaySection = false;
-                } else if (lower.includes("day 1") || lower.includes("day 2") || lower.includes("day 3") || lower.includes("day 4")) {
-                    html += `<div class="section-title day-title">${escapeHtml(title)}</div>\n`;
-                    inDaySection = true;
-                } else if (lower.includes("morning")) {
-                    html += `<div class="part-title morning-title">${escapeHtml(title)}</div>\n`;
-                } else if (lower.includes("afternoon")) {
-                    html += `<div class="part-title afternoon-title">${escapeHtml(title)}</div>\n`;
-                } else if (lower.includes("evening")) {
-                    html += `<div class="part-title evening-title">${escapeHtml(title)}</div>\n`;
-                } else {
-                    html += `<div class="section-title">${escapeHtml(title)}</div>\n`;
+                // Bullet or numbered activities
+                const bulletMatch = line.match(
+                    /^(?:[•*\-]|\d+[.)])\s*(.*)$/
+                );
+
+                if (bulletMatch) {
+
+                    const bulletText = cleanText(bulletMatch[1]);
+
+                    if (inDaySection) {
+
+                        html += renderActivity(bulletText);
+
+                    } else {
+
+                        html += `
+                            <div class="bullet-row">
+                                • ${escapeHtml(bulletText)}
+                            </div>
+                        `;
+                    }
+
+                    continue;
                 }
-                continue;
-            }
 
-            // Bullet lines
-            const bulletMatch = line.match(/^[•\-\*]\s*(.*)$/);
-            if (bulletMatch) {
-                const bulletText = cleanText(bulletMatch[1]);
 
-                // Only show map buttons inside itinerary/day sections
+                // Plain text activities inside day sections
                 if (inDaySection) {
-                    // Use the whole bullet text as map search text.
-                    // This works for any state/place and does not depend on a hardcoded list.
-                    const mapQuery = bulletText;
+
+                    html += renderActivity(line);
+
+                } else {
+
                     html += `
-                        <div class="activity-row">
-                            <div class="activity-text">• ${escapeHtml(bulletText)}</div>
-                            ${buildMapButton(mapQuery)}
+                        <div class="para-row">
+                            ${escapeHtml(line)}
                         </div>
                     `;
-                } else {
-                    html += `<div class="bullet-row">• ${escapeHtml(bulletText)}</div>\n`;
                 }
-                continue;
             }
 
-            // Plain text
-            html += `<div class="para-row">${escapeHtml(line)}</div>\n`;
+
+            // Destination-level Maps button
+            html += `
+                <div class="final-map-box">
+                    <a class="final-map-btn"
+                       href="https://www.google.com/maps/search/${encodeURIComponent(destinationName)}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        🌍 Explore ${escapeHtml(destinationName)} on Google Maps
+                    </a>
+                </div>
+            `;
+
+            return html;
         }
 
-        // Final map button for the entered destination
-        html += `
-            <div class="final-map-box">
-                <button class="final-map-btn"
-                    type="button"
-                    onclick="window.open('https://www.google.com/maps/search/${encodeURIComponent(destination)}','_blank','noopener,noreferrer')">
-                    🌍 Explore ${escapeHtml(destination)} on Google Maps
-                </button>
-            </div>
-        `;
 
-        return html;
-    }
+        // ----------------------------------
+        // GENERATE TRAVEL PLAN
+        // ----------------------------------
 
-    async function generatePlan(destination, budget, days) {
-        const planText = document.getElementById("planText");
-        const loadingBox =
+        async function generatePlan(destination, budget, days) {
+
+            const planText =
+                document.getElementById("planText");
+
+            const loadingBox =
                 document.getElementById("loadingBox");
 
             const updateBtn =
@@ -887,149 +996,229 @@
 
             const daysInput =
                 document.getElementById("editDays");
-        
 
-        try {
-            loadingBox.style.display = "flex";
-            planText.innerHTML = "";
 
-            loadingBox.style.display = "flex";
+            try {
 
-            updateBtn.disabled = true;
-            backBtn.disabled = true;
+                loadingBox.style.display = "flex";
+                planText.innerHTML = "";
 
-            destinationInput.disabled = true;
-            budgetInput.disabled = true;
-            daysInput.disabled = true;
+                updateBtn.disabled = true;
+                backBtn.style.pointerEvents = "none";
 
-            const response = await fetch("http://127.0.0.1:5000/generate-plan", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ destination, budget, days })
-            });
+                destinationInput.disabled = true;
+                budgetInput.disabled = true;
+                daysInput.disabled = true;
 
-            const data = await response.json();
 
-            if (!response.ok) {
+                const response = await fetch(
+                    "http://127.0.0.1:5000/generate-plan",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            destination,
+                            budget,
+                            days
+                        })
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    loadingBox.style.display = "none";
+
+                    planText.innerHTML = `
+                        <strong>Backend Error (${response.status})</strong>
+                        <p>${escapeHtml(data.error || "Unable to generate plan.")}</p>
+                    `;
+
+                    return;
+                }
+
+
+                const rendered =
+                    formatPlan(data.plan, destination);
+
+                planText.innerHTML = rendered;
+
+
+                const savedPlan = {
+                    destination,
+                    budget,
+                    days,
+                    plan: data.plan,
+                    createdAt: new Date().toISOString()
+                };
+
+                const history =
+                    JSON.parse(localStorage.getItem("tripHistory")) || [];
+
+                history.unshift(savedPlan);
+
+                localStorage.setItem(
+                    "tripHistory",
+                    JSON.stringify(history.slice(0, 20))
+                );
+
+
+            } catch (error) {
+
+                console.error("Frontend error:", error);
+
+                planText.innerHTML = `
+                    <strong>Connection Error</strong>
+                    <p>Unable to connect to the backend. Please check whether Flask is running.</p>
+                `;
+
+            } finally {
 
                 loadingBox.style.display = "none";
 
                 updateBtn.disabled = false;
-                backBtn.disabled = false;
+                backBtn.style.pointerEvents = "auto";
 
                 destinationInput.disabled = false;
                 budgetInput.disabled = false;
                 daysInput.disabled = false;
+            }
+        }
 
-                planText.innerHTML = "Backend Error";
 
+        // ----------------------------------
+        // LOAD INITIAL PLAN
+        // ----------------------------------
+
+        async function loadPlan() {
+
+            const destination =
+                sessionStorage.getItem("destination") || "";
+
+            const budget =
+                sessionStorage.getItem("budget") || "";
+
+            const days =
+                sessionStorage.getItem("days") || "";
+
+
+            document.getElementById("dynamicTitle").innerText =
+                "🌍 Explore " + destination;
+
+            document.getElementById("editDestination").value =
+                destination;
+
+            document.getElementById("editBudget").value =
+                budget;
+
+            document.getElementById("editDays").value =
+                days;
+
+
+            document.getElementById("showDestination").innerText =
+                destination || "-";
+
+            document.getElementById("showBudget").innerText =
+                budget || "-";
+
+            document.getElementById("showDays").innerText =
+                days || "-";
+
+
+            await generatePlan(destination, budget, days);
+        }
+
+
+        // ----------------------------------
+        // UPDATE PLAN
+        // ----------------------------------
+
+        async function updatePlan() {
+
+            const destination =
+                document.getElementById("editDestination").value.trim();
+
+            const budget =
+                document.getElementById("editBudget").value.trim();
+
+            const days =
+                document.getElementById("editDays").value.trim();
+
+
+            if (
+                destination === "" ||
+                budget === "" ||
+                days === ""
+            ) {
+                alert("Please fill all fields");
                 return;
             }
 
-            const rendered =
-                formatPlan(data.plan, destination);
 
-            planText.innerHTML =
-                rendered;
-
-            loadingBox.style.display = "none";
-
-            updateBtn.disabled = false;
-            backBtn.disabled = false;
-
-            destinationInput.disabled = false;
-            budgetInput.disabled = false;
-            daysInput.disabled = false;
-
-            const savedPlan = {
-                destination,
-                budget,
-                days,
-                plan: data.plan,
-                createdAt: new Date().toISOString()
-            };
-
-            const history = JSON.parse(localStorage.getItem("tripHistory")) || [];
-            history.unshift(savedPlan);
-            localStorage.setItem("tripHistory", JSON.stringify(history.slice(0, 20)));
-        } catch (error) {
-            loadingBox.style.display = "none";
-            loadingBox.style.display = "none";
-
-            updateBtn.disabled = false;
-            backBtn.disabled = false;
-
-            destinationInput.disabled = false;
-            budgetInput.disabled = false;
-            daysInput.disabled = false;
-            planText.innerHTML = "Error generating plan";
-        }
-    }
-    async function loadPlan() {
-        const destination = sessionStorage.getItem("destination") || "";
-        const budget = sessionStorage.getItem("budget") || "";
-        const days = sessionStorage.getItem("days") || "";
+            sessionStorage.setItem("destination", destination);
+            sessionStorage.setItem("budget", budget);
+            sessionStorage.setItem("days", days);
 
 
+            document.getElementById("showDestination").innerText =
+                destination;
+
+            document.getElementById("showBudget").innerText =
+                budget;
+
+            document.getElementById("showDays").innerText =
+                days;
 
 
-        document.getElementById("dynamicTitle").innerText = "🌍 Explore " + destination;
+            document.getElementById("planText").innerHTML =
+                "Updating plan...";
 
-        document.getElementById("editDestination").value = destination;
-        document.getElementById("editBudget").value = budget;
-        document.getElementById("editDays").value = days;
+            document.getElementById("destinationImage").src =
+                "assets/banner.jpg";
 
-        document.getElementById("showDestination").innerText = destination || "-";
-        document.getElementById("showBudget").innerText = budget || "-";
-        document.getElementById("showDays").innerText = days || "-";
-        
-        await generatePlan(destination, budget, days);
-    }
+            document.getElementById("dynamicTitle").innerText =
+                "🌍 Explore " + destination;
 
-    async function updatePlan() {
-        const destination = document.getElementById("editDestination").value.trim();
-        const budget = document.getElementById("editBudget").value.trim();
-        const days = document.getElementById("editDays").value.trim();
 
-        if (destination === "" || budget === "" || days === "") {
-            alert("Please fill all fields");
-            return;
+            await generatePlan(destination, budget, days);
         }
 
-        sessionStorage.setItem("destination", destination);
-        sessionStorage.setItem("budget", budget);
-        sessionStorage.setItem("days", days);
 
-        document.getElementById("showDestination").innerText = destination;
-        document.getElementById("showBudget").innerText = budget;
-        document.getElementById("showDays").innerText = days;
+        // ----------------------------------
+        // COPY PLAN
+        // ----------------------------------
 
-        document.getElementById("planText").innerHTML = "Updating plan...";
+        async function copyPlan() {
 
-        document.getElementById("destinationImage").src = "assets/banner.jpg";
-        document.getElementById("dynamicTitle").innerText = "🌍 Explore " + destination;
+            const text =
+                document.getElementById("planText").innerText;
 
-        document.getElementById("dynamicTitle").innerText =
-        "🌍 Explore " + destination;
+            try {
 
-        await generatePlan(destination, budget, days);
-    }
+                await navigator.clipboard.writeText(text);
 
-    window.onload = loadPlan;
+                alert("Plan copied to clipboard");
 
-    async function copyPlan() {
-    const text = document.getElementById("planText").innerText;
+            } catch (error) {
 
-    try {
-        await navigator.clipboard.writeText(text);
-        alert("Plan copied to clipboard");
-    } catch (error) {
-        alert("Copy failed");
-    }
-}
+                alert("Copy failed");
+            }
+        }
 
-</script>
+
+        // ----------------------------------
+        // PAGE LOAD
+        // ----------------------------------
+
+        window.onload = loadPlan;
+
+    </script>
 </body>
 </html>
